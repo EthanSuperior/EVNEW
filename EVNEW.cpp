@@ -161,7 +161,7 @@ int CEditor::Init(HINSTANCE hInstance)
 		return 0;
 	}
 
-	char szArg1[MAX_PATH], szArg2[MAX_PATH], szArg3[MAX_PATH], szArg4[MATH_PATH];
+	char szArg1[MAX_PATH], szArg2[MAX_PATH], szArg3[MAX_PATH], szArg4[MAX_PATH];
 
 	iCount = ParseCommandLine(szCommandLine, szArg1); szCommandLine += iCount;
 
