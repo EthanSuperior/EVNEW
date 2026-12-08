@@ -17,7 +17,7 @@
 
 // EVNEW uses the QuickTime Software Development Kit (SDK) for several things.
 // You can download the SDK from
-// <http://developer.apple.com/quicktime>
+// <https://github.com/Olde-Skuul/quicktime7windows>
 // Once the SDK is installed, add to your compiler's search paths for headers
 // and libraries the locations of the QT SDK headers and libraries, or just
 // copy them into your compiler's header and library directories.  Using

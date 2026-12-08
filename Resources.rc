@@ -2231,7 +2231,7 @@ BEGIN
     CTEXT           "Escape Velocity: Nova Editor for Windows",IDC_ABOUT_TEXT2,8,52,144,8,SS_CENTERIMAGE | WS_TABSTOP
     CTEXT           "Created by Adam Rosenfield",IDC_ABOUT_TEXT3,8,80,144,8,SS_CENTERIMAGE | WS_TABSTOP
     DEFPUSHBUTTON   "OK",IDC_ABOUT_OK,56,106,48,16
-    CTEXT           "v1.0.5",IDC_ABOUT_TEXT4,8,62,144,8,SS_CENTERIMAGE | WS_TABSTOP
+    CTEXT           "v1.0.6",IDC_ABOUT_TEXT4,8,62,144,8,SS_CENTERIMAGE | WS_TABSTOP
 END
 
 IDD_EDIT_CICN DIALOG 0, 0, 200, 132
@@ -2992,7 +2992,7 @@ END
 //
 
 VS_VERSION_INFO VERSIONINFO
- FILEVERSION 1,0,4,0
+ FILEVERSION 1,0,6,0
  PRODUCTVERSION 1,0,0,0
  FILEFLAGSMASK 0x3fL
 #ifdef _DEBUG
@@ -3009,12 +3009,12 @@ BEGIN
         BLOCK "040904b0"
         BEGIN
             VALUE "FileDescription", "EVNEW"
-            VALUE "FileVersion", "1, 0, 4, 0"
+            VALUE "FileVersion", "1, 0, 6, 0"
             VALUE "InternalName", "EVNEW"
             VALUE "LegalCopyright", "Copyright � 2003"
             VALUE "OriginalFilename", "EVNEW.exe"
             VALUE "ProductName", "EVNEW"
-            VALUE "ProductVersion", "1, 0, 4, 0"
+            VALUE "ProductVersion", "1, 0, 6, 0"
         END
     END
     BLOCK "VarFileInfo"
