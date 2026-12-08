@@ -473,6 +473,7 @@ any characters that are converted incorrectly, or anything else that might be us
  -- Bug Fixes --
   
   * Various miscellaneous fixes (#9)
+  * Heap overflow error on snd files with no data
 
  -- Feature Changes --
  

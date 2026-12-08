@@ -113,7 +113,9 @@ int CSndResource::LoadDirect(std::istream & input, int iSize)
 		m_pSndInfo    = (qt::CmpSoundHeader *)&m_pSnd2Header->dataPart[0];
 	}
 
-	if(m_pSndInfo->encode == qt::stdSH)
+	if((int)m_vData.size() < ((m_iFormat == 1) ? 20 : 14) + 22)
+		m_pSndData = NULL;
+	else if(m_pSndInfo->encode == qt::stdSH)
 		m_pSndData = (UCHAR *)&m_pSndInfo->numFrames;
 	else
 		m_pSndData = (UCHAR *)&m_pSndInfo->sampleArea[0];
@@ -160,7 +162,9 @@ int CSndResource::Load(char *pInput, int iSize)
 		m_pSndInfo    = (qt::CmpSoundHeader *)&m_pSnd2Header->dataPart[0];
 	}
 
-	if(m_pSndInfo->encode == qt::stdSH)
+	if((int)m_vData.size() < ((m_iFormat == 1) ? 20 : 14) + 22)
+		m_pSndData = NULL;
+	else if(m_pSndInfo->encode == qt::stdSH)
 		m_pSndData = (UCHAR *)&m_pSndInfo->numFrames;
 	else
 		m_pSndData = (UCHAR *)&m_pSndInfo->sampleArea[0];
@@ -196,11 +200,23 @@ int CSndResource::SwapEndians(void)
 		m_pSnd2Header->commandPart[0].param2 = SwapEndianInt(  m_pSnd2Header->commandPart[0].param2);
 	}
 
+	int iInfoOffset = (m_iFormat == 1) ? 20 : 14;
+
+	if(m_pSndInfo == NULL || (int)m_vData.size() < iInfoOffset + 20)
+		return 1;
+
 	m_pSndInfo->samplePtr   = (char *)SwapEndianInt((int)m_pSndInfo->samplePtr);
 	m_pSndInfo->numChannels = SwapEndianInt(m_pSndInfo->numChannels);
 	m_pSndInfo->sampleRate  = SwapEndianInt(m_pSndInfo->sampleRate);
 	m_pSndInfo->loopStart   = SwapEndianInt(m_pSndInfo->loopStart);
 	m_pSndInfo->loopEnd     = SwapEndianInt(m_pSndInfo->loopEnd);
+
+	if(m_pSndInfo->encode == qt::stdSH)
+		return 1;
+
+	if((UCHAR *)&m_pSndInfo->sampleArea[0] > &m_vData[0] + m_vData.size())
+		return 1;
+
 	m_pSndInfo->numFrames   = SwapEndianInt(m_pSndInfo->numFrames);
 
 	SwapEndian80((char *)&m_pSndInfo->AIFFSampleRate);
