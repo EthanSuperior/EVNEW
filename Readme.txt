@@ -3,7 +3,7 @@
 *                    EVNEW                     *
 *                                              *
 *   Escape Velocity: Nova Editor for Windows   *
-*                Release 1.0.6                 *
+*                Release 1.0.7                 *
 *                                              *
 ************************************************
 
@@ -479,6 +479,13 @@ any characters that are converted incorrectly, or anything else that might be us
  
  * Make media export the default for CLI (#8)
  * Added support for CSV (#9)
+
+
+12/10/26: Release 1.0.7
+
+ -- Bug Fixes --
+ 
+ * Revert "Fixed some missing windows encodings (#3)", defered as it is a breaking change missing backward compatability
 
 
 +-------------+
